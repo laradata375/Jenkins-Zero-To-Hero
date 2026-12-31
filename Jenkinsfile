@@ -17,9 +17,17 @@ pipeline {
             }
         }
 
+        stage('Maven Build') {
+            steps {
+                dir('spring-boot-app') {
+                    sh 'mvn clean package'
+                }
+            }
+        }
+
         stage('Success') {
             steps {
-                echo 'Jenkins Zero To Hero pipeline is working!'
+                echo 'Spring Boot application built successfully!'
             }
         }
     }
